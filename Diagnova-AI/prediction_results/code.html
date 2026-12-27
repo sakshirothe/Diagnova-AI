@@ -138,9 +138,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row">
     <!-- Persistent Sidebar (Desktop) & Collapsible Drawer (Mobile/Tablet) -->
-    <aside id="app-sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:min-h-[1024px] bg-light-primary text-light-on-primary border-r border-light-primary-container justify-between p-gutter-lg gap-gutter-lg" aria-label="Primary Sidebar" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+    <aside id="app-sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:min-h-[1024px] bg-light-primary text-light-on-primary border-r border-light-primary-container justify-between p-gutter-lg gap-gutter-lg" aria-label="Primary Sidebar">
       <div class="flex flex-col gap-gutter-xl">
         <!-- Brand Mark -->
         <div class="flex items-center justify-between gap-gutter-sm">
@@ -687,7 +687,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      var storedPrediction = sessionStorage.getItem('vitalis:lastPrediction');
+      var storedPrediction = sessionStorage.getItem('diagnova:lastPrediction');
       if (storedPrediction) {
         try {
           var live = JSON.parse(storedPrediction);
