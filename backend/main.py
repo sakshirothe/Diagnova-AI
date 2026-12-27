@@ -28,7 +28,7 @@ from sklearn.preprocessing import StandardScaler
 
 
 BASE_DIR = Path(__file__).resolve().parent
-SITE_DIR = BASE_DIR.parent / "stitch_vitalis_ai_health_assessment"
+SITE_DIR = BASE_DIR.parent / "Diagnova-AI"
 CKD_DIR = SITE_DIR / "ckd_data" / "Chronic_Kidney_Disease"
 MODEL_DIR = BASE_DIR / "models"
 MODEL_DIR.mkdir(exist_ok=True)

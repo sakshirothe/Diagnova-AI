@@ -25,7 +25,7 @@ The application uses real datasets and trained scikit-learn machine-learning pip
 ## Project Structure
 
 ```text
-stitch_vitalis_ai_health_assessment/
+Diagnova-AI/
 ├── backend/
 │   ├── main.py
 │   ├── requirements.txt
@@ -35,12 +35,12 @@ stitch_vitalis_ai_health_assessment/
 │       ├── cvd.joblib
 │       ├── diabetes.joblib
 │       └── model and feature metadata
-└── stitch_vitalis_ai_health_assessment/
+└── Diagnova-AI/
     ├── disease_assessment_forms/
     ├── prediction_results/
     ├── model_performance/
     ├── assessment_history/
-    ├── vitalis_dashboard/
+    ├── diagnova_dashboard/
     ├── about_project/
     ├── ckd_data/
     ├── pima_preview.csv
@@ -66,7 +66,7 @@ stitch_vitalis_ai_health_assessment/
 The CKD model uses the Chronic Kidney Disease ARFF dataset included in:
 
 ```text
-stitch_vitalis_ai_health_assessment/ckd_data/Chronic_Kidney_Disease/
+Diagnova-AI/ckd_data/Chronic_Kidney_Disease/
 chronic_kidney_disease_full.arff
 ```
 
@@ -77,7 +77,7 @@ The pipeline uses the 11 CKD features exposed by the assessment form.
 The diabetes model uses the Pima/preview dataset in:
 
 ```text
-stitch_vitalis_ai_health_assessment/pima_preview.csv
+Diagnova-AI/pima_preview.csv
 ```
 
 ### Cardiovascular Disease
@@ -85,7 +85,7 @@ stitch_vitalis_ai_health_assessment/pima_preview.csv
 The cardiovascular model uses the heart-disease preview dataset in:
 
 ```text
-stitch_vitalis_ai_health_assessment/heart_preview.csv
+Diagnova-AI/heart_preview.csv
 ```
 
 ## Installation
@@ -95,7 +95,7 @@ Clone the repository and enter the project directory:
 ```bash
 git clone <repository-url>
 cd <repository-directory>
-cd stitch_vitalis_ai_health_assessment
+cd Diagnova-AI
 ```
 
 Create and activate a virtual environment.
@@ -139,7 +139,7 @@ http://127.0.0.1:8001/health
 ### Terminal 2: Start the frontend
 
 ```powershell
-cd stitch_vitalis_ai_health_assessment
+cd Diagnova-AI
 python -m http.server 5500
 ```
 
