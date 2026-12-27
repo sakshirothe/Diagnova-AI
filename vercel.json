@@ -1,12 +1,5 @@
 {
   "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api"
-    },
-    {
-      "source": "/",
-      "destination": "/Diagnova-AI/diagnova_dashboard/code.html"
-    }
+    { "source": "/(.*)", "destination": "/api" }
   ]
 }

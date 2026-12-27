@@ -11,6 +11,8 @@ import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
@@ -551,3 +553,11 @@ def sample(condition: Literal["ckd", "diabetes", "cvd"]) -> dict:
     if len(selected) != 2:
         raise HTTPException(status_code=503, detail="Could not find matching positive and negative cardiovascular records")
     return selected
+
+
+@app.get("/")
+def frontend_root() -> FileResponse:
+    return FileResponse(SITE_DIR / "diagnova_dashboard" / "code.html")
+
+
+app.mount("/", StaticFiles(directory=SITE_DIR, html=True), name="frontend")
