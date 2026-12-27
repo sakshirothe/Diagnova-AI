@@ -288,6 +288,12 @@ The feature contributions are linear pipeline attributions and should not be int
 
 Do not use this application for emergency decisions or diagnosis. Consult a qualified healthcare professional for medical concerns.
 
+## Deploying to Vercel
+
+The repository includes `vercel.json`, a root `requirements.txt`, and the `api/index.py` serverless entry point. Import the GitHub repository in Vercel and deploy it from the repository root.
+
+The frontend is served as static files, and API requests to `/api/v1/*` are routed to the FastAPI application. No separate backend host or localhost URL is required.
+
 ## License
 
 Add a license file before publishing the project publicly if you intend to distribute or reuse the code.

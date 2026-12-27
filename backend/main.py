@@ -176,6 +176,22 @@ def _parse_ckd_arff(path: Path) -> pd.DataFrame:
 
 
 def _train_models() -> None:
+    saved_conditions = ("ckd", "diabetes", "cvd")
+    saved_paths = [
+        (
+            MODEL_DIR / f"{condition}.joblib",
+            MODEL_DIR / f"{condition}_features.json",
+            MODEL_DIR / f"{condition}_metrics.json",
+        )
+        for condition in saved_conditions
+    ]
+    if all(path.exists() for paths in saved_paths for path in paths):
+        for condition, (model_path, features_path, metrics_path) in zip(saved_conditions, saved_paths):
+            MODELS[condition] = joblib.load(model_path)
+            FEATURES[condition] = json.loads(features_path.read_text(encoding="utf-8"))
+            METRICS[condition] = json.loads(metrics_path.read_text(encoding="utf-8"))
+        return
+
     pima_path = SITE_DIR / "pima_preview.csv"
     heart_path = SITE_DIR / "heart_preview.csv"
     ckd_path = CKD_DIR / "chronic_kidney_disease_full.arff"
