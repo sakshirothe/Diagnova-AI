@@ -1,0 +1,878 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disease Assessment Forms — Diagnova AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-blue': '#0284C7',
+        'on-soft-blue': '#131313',
+        'soft-blue-container': '#E0F2FE',
+        'on-soft-blue-container': '#0C4A6E',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#001428',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F2942',
+        'light-on-primary-container': '#D1E4FF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B3FFF3',
+        'light-on-secondary-container': '#003732',
+        'light-tertiary': '#004B73',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCE5FF',
+        'light-on-tertiary-container': '#001D31',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#1B1C1E',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F4F8',
+        'light-surface-container': '#E9EEF4',
+        'light-surface-container-high': '#E1E7EF',
+        'light-surface-container-highest': '#D8DFE9',
+        'light-on-surface': '#1B1C1E',
+        'light-surface-variant': '#E0E2EA',
+        'light-on-surface-variant': '#43474D',
+        'light-outline': '#74777E',
+        'light-outline-variant': '#C3C6CE',
+        'light-inverse-surface': '#0F2942',
+        'light-inverse-on-surface': '#F2F0F3',
+        'light-inverse-primary': '#B0C9E8',
+        'light-shadow': '#0F2942',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar (Desktop) & Collapsible Drawer (Mobile/Tablet) -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:min-h-[1024px] bg-light-primary text-light-on-primary border-r border-light-primary-container justify-between p-gutter-lg gap-gutter-lg" aria-label="Primary Sidebar" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-secondary text-light-on-secondary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">monitor_heart</span>
+            </span>
+            <div>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary block">Diagnova AI</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container block">Clinical AI Platform</span>
+            </div>
+          </div>
+          <button id="close-menu-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary-container text-light-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav aria-label="Main Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#disease-assessment" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">clinical_notes</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Disease Assessment</span>
+          </a>
+          <a href="#assessment-history" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Assessment History</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4</span>
+            </span>
+          </a>
+          <a href="#model-performance" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">query_stats</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Model Performance</span>
+          </a>
+          <a href="#about-project" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">About Project</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Backend Integration Readiness Card -->
+      <div class="rounded-md bg-light-primary-container p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">FastAPI Inference</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready</span>
+          </span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">
+          Connected to `/api/v1/predict` and `/api/v1/metrics` endpoints.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="open-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="min-w-0">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+              <span class="sm:hidden">Assessment</span>
+              <span class="hidden sm:inline">Disease Assessment</span>
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span data-component-id="badge-info" data-component-type="badge" data-component-variant="status" role="status" class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-soft-blue-container text-on-soft-blue-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Academic Research Preview</span>
+          </span>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="load-sample-btn" class="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm px-gutter-sm sm:px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Load Sample Data</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Assessment Forms Workspace -->
+      <main class="flex-1 w-full max-w-[1280px] mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Page Intro & Disease Selector Tabs -->
+        <section aria-labelledby="form-section-heading" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs max-w-prose">
+              <h2 id="form-section-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary">
+                Clinical Parameter Input
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Select a target condition and enter the patient&#39;s laboratory or biometric measurements. All fields are validated before sending a prediction request to the FastAPI backend.
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span data-design-text-token="mono-sm" id="active-endpoint-label" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface-variant">
+                POST /api/v1/predict/ckd
+              </span>
+            </div>
+          </div>
+
+          <!-- Disease Selector Tablist -->
+          <div role="tablist" aria-label="Disease Assessment Forms" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm bg-light-surface-container-low p-gutter-xs rounded-lg border border-light-outline-variant">
+            <button type="button" role="tab" id="tab-ckd" aria-selected="true" aria-controls="panel-ckd" data-disease="ckd" class="disease-tab flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant shadow-sm transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">water_drop</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Chronic Kidney Disease</span>
+            </button>
+
+            <button type="button" role="tab" id="tab-diabetes" aria-selected="false" aria-controls="panel-diabetes" data-disease="diabetes" class="disease-tab flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-md text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px] text-soft-blue" aria-hidden="true">bloodtype</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Type 2 Diabetes</span>
+            </button>
+
+            <button type="button" role="tab" id="tab-cvd" aria-selected="false" aria-controls="panel-cvd" data-disease="cvd" class="disease-tab flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-md text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px] text-light-tertiary" aria-hidden="true">favorite</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Cardiovascular Disease</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Dynamic Status Feedback Banner (Validation Error / API Error / Success Preview) -->
+        <div id="status-banner" hidden role="alert" class="rounded-lg border p-gutter-md flex items-start justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span id="status-icon" class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="status-title" data-design-text-token="label-lg" class="font-label text-label-lg"></span>
+              <p id="status-message" data-design-text-token="body-sm" class="font-body text-body-sm"></p>
+            </div>
+          </div>
+          <button id="dismiss-status-btn" type="button" aria-label="Dismiss notification" class="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- PANEL 1: Chronic Kidney Disease (CKD) Form (11 Parameters) -->
+        <section id="panel-ckd" role="tabpanel" aria-labelledby="tab-ckd" class="disease-panel">
+          <form id="form-ckd" novalidate class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm pb-gutter-md border-b border-light-surface-container">
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">water_drop</span>
+                </span>
+                <div>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Chronic Kidney Disease (CKD) Assessment</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">11 renal, urinalysis, and hematology parameters</p>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-soft-blue-container text-on-soft-blue-container font-label text-label-sm self-start sm:self-auto">
+                11 Required Inputs
+              </span>
+            </div>
+
+            <!-- Group 1: Demographics & Vitals -->
+            <div class="flex flex-col gap-gutter-md">
+              <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Patient Vitals</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ckd-age" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Age (years)</label>
+                  <input id="ckd-age" name="age" type="number" min="1" max="120" step="1" required placeholder="e.g., 54" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Patient age in full years (1–120).</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ckd-bp" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Blood Pressure (mmHg)</label>
+                  <input id="ckd-bp" name="blood_pressure" type="number" min="40" max="250" step="1" required placeholder="e.g., 80" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Diastolic resting pressure (typical: 60–90 mmHg).</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group 2: Urinalysis Markers -->
+            <div class="flex flex-col gap-gutter-md">
+              <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Urinalysis Markers</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ckd-sg" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Specific Gravity</label>
+                  <select id="ckd-sg" name="specific_gravity" required class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                    <option value>Select value</option>
+                    <option value="1.005">1.005 (Dilute)</option>
+                    <option value="1.010">1.010</option>
+                    <option value="1.015">1.015</option>
+                    <option value="1.020">1.020 (Normal)</option>
+                    <option value="1.025">1.025 (Concentrated)</option>
+                  </select>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Urine concentration relative to water.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ckd-al" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Albumin (0–5 scale)</label>
+                  <select id="ckd-al" name="albumin" required class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                    <option value>Select grade</option>
+                    <option value="0">0 (Absent / Normal)</option>
+                    <option value="1">1 (Trace)</option>
+                    <option value="2">2 (Mild)</option>
+                    <option value="3">3 (Moderate)</option>
+                    <option value="4">4 (High)</option>
+                    <option value="5">5 (Severe)</option>
+                  </select>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Urine dipstick protein grade.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ckd-su" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Sugar (0–5 scale)</label>
+                  <select id="ckd-su" name="sugar" required class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                    <option value>Select grade</option>
+                    <option value="0">0 (Absent / Normal)</option>
+                    <option value="1">1 (Trace)</option>
+                    <option value="2">2 (Mild)</option>
+                    <option value="3">3 (Moderate)</option>
+                    <option value="4">4 (High)</option>
+                    <option value="5">5 (Severe)</option>
+                  </select>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Urine glucose dipstick grade.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ckd-egfr" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">eGFR (mL/min/1.73m²), optional</label>
+                  <input id="ckd-egfr" name="egfr" type="number" min="1" max="200" step="1" placeholder="e.g., 72" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">G1 ≥90, G2 60–89, G3a 45–59, G3b 30–44, G4 15–29, G5 &lt;15. Reference context only.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ckd-acr" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Urine ACR (mg/g), optional</label>
+                  <input id="ckd-acr" name="urine_acr" type="number" min="0" max="5000" step="1" placeholder="e.g., 25" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">A1 &lt;30, A2 30–300, A3 &gt;300 mg/g. Reference context only.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group 3: Blood Chemistry & Hematology -->
+            <div class="flex flex-col gap-gutter-md">
+              <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Blood Chemistry &amp; Hematology</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ckd-bgr" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Blood Glucose Random (mg/dL)</label>
+                  <input id="ckd-bgr" name="blood_glucose" type="number" min="40" max="600" step="1" required placeholder="e.g., 118" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Random plasma glucose (normal: 70–140 mg/dL).</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ckd-bu" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Blood Urea (mg/dL)</label>
+                  <input id="ckd-bu" name="blood_urea" type="number" min="5" max="400" step="0.1" required placeholder="e.g., 36" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Blood urea nitrogen indicator (typical: 15–45 mg/dL).</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ckd-sc" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Serum Creatinine (mg/dL)</label>
+                  <input id="ckd-sc" name="serum_creatinine" type="number" min="0.2" max="25" step="0.1" required placeholder="e.g., 1.2" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Key renal filtration marker (normal: 0.6–1.3 mg/dL).</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ckd-hemo" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Hemoglobin (g/dL)</label>
+                  <input id="ckd-hemo" name="hemoglobin" type="number" min="3" max="20" step="0.1" required placeholder="e.g., 13.8" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Oxygen-carrying protein (typical: 12.0–17.5 g/dL).</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ckd-pcv" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Packed Cell Volume (%)</label>
+                  <input id="ckd-pcv" name="packed_cell_volume" type="number" min="10" max="65" step="1" required placeholder="e.g., 42" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hematocrit percentage (typical: 36–50%).</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ckd-rbcc" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Red Blood Cell Count (M/cmm)</label>
+                  <input id="ckd-rbcc" name="red_blood_cell_count" type="number" min="1.5" max="8.5" step="0.1" required placeholder="e.g., 4.8" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Millions per cubic millimeter (typical: 4.2–5.9).</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="pt-gutter-md border-t border-light-surface-container flex flex-wrap items-center justify-between gap-gutter-md">
+              <button type="reset" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Reset CKD Form</span>
+              </button>
+              <button type="submit" data-submit-btn class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-secondary text-light-on-secondary shadow-sm hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Run CKD Risk Prediction</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- PANEL 2: Type 2 Diabetes Form (8 Parameters) -->
+        <section id="panel-diabetes" role="tabpanel" aria-labelledby="tab-diabetes" hidden class="disease-panel">
+          <form id="form-diabetes" novalidate class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm pb-gutter-md border-b border-light-surface-container">
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-soft-blue-container text-on-soft-blue-container shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bloodtype</span>
+                </span>
+                <div>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Type 2 Diabetes Assessment</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">8 metabolic, anthropometric, and family-history parameters</p>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-soft-blue-container text-on-soft-blue-container font-label text-label-sm self-start sm:self-auto">
+                8 Required Inputs
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="dm-age" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Age (years)</label>
+                <input id="dm-age" name="age" type="number" min="18" max="120" step="1" required placeholder="e.g., 42" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Patient age in years (18–120).</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="dm-preg" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Pregnancies</label>
+                <input id="dm-preg" name="pregnancies" type="number" min="0" max="20" step="1" required placeholder="e.g., 2" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Number of prior pregnancies (enter 0 if N/A).</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="dm-glucose" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Glucose (mg/dL)</label>
+                <input id="dm-glucose" name="glucose" type="number" min="40" max="400" step="1" required placeholder="e.g., 128" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2-hour plasma glucose concentration (normal: &lt; 140 mg/dL).</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="dm-bp" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Blood Pressure (mmHg)</label>
+                <input id="dm-bp" name="blood_pressure" type="number" min="40" max="200" step="1" required placeholder="e.g., 76" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Diastolic blood pressure (typical: 60–85 mmHg).</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="dm-skin" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Skin Thickness (mm)</label>
+                <input id="dm-skin" name="skin_thickness" type="number" min="5" max="99" step="1" required placeholder="e.g., 24" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Triceps skinfold thickness (typical: 10–40 mm).</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="dm-insulin" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Insulin (μU/mL)</label>
+                <input id="dm-insulin" name="insulin" type="number" min="0" max="900" step="1" required placeholder="e.g., 95" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2-hour serum insulin (typical: 16–166 μU/mL).</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="dm-bmi" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">BMI (kg/m²)</label>
+                <input id="dm-bmi" name="bmi" type="number" min="12" max="70" step="0.1" required placeholder="e.g., 27.4" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Body Mass Index (healthy range: 18.5–24.9 kg/m²).</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="dm-dpf" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Diabetes Pedigree Function</label>
+                <input id="dm-dpf" name="diabetes_pedigree_function" type="number" min="0.05" max="2.5" step="0.01" required placeholder="e.g., 0.47" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hereditary risk score (0.08–2.42).</span>
+              </div>
+            </div>
+
+            <div class="pt-gutter-md border-t border-light-surface-container flex flex-wrap items-center justify-between gap-gutter-md">
+              <button type="reset" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Reset Diabetes Form</span>
+              </button>
+              <button type="submit" data-submit-btn class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-secondary text-light-on-secondary shadow-sm hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Run Diabetes Risk Prediction</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- PANEL 3: Cardiovascular Disease Form (11 Parameters) -->
+        <section id="panel-cvd" role="tabpanel" aria-labelledby="tab-cvd" hidden class="disease-panel">
+          <form id="form-cvd" novalidate class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm pb-gutter-md border-b border-light-surface-container">
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-tertiary-container text-light-on-tertiary-container shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">favorite</span>
+                </span>
+                <div>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Cardiovascular Disease Assessment</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">11 cardiac, lipid, and exercise-ECG parameters</p>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-soft-blue-container text-on-soft-blue-container font-label text-label-sm self-start sm:self-auto">
+                11 Required Inputs
+              </span>
+            </div>
+
+            <!-- Group 1: Demographics & Symptoms -->
+            <div class="flex flex-col gap-gutter-md">
+              <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Patient Profile &amp; Symptoms</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="cvd-age" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Age (years)</label>
+                  <input id="cvd-age" name="age" type="number" min="18" max="120" step="1" required placeholder="e.g., 58" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Patient age in full years.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="cvd-gender" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Gender</label>
+                  <select id="cvd-gender" name="gender" required class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-light-secondary">
+                    <option value>Select gender</option>
+                    <option value="M">Male</option>
+                    <option value="F">Female</option>
+                  </select>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Biological sex used in clinical calibration.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="cvd-cp" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Chest Pain Type</label>
+                  <select id="cvd-cp" name="chest_pain_type" required class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-light-secondary">
+                    <option value>Select chest pain type</option>
+                    <option value="TA">Typical Angina</option>
+                    <option value="ATA">Atypical Angina</option>
+                    <option value="NAP">Non-Anginal Pain</option>
+                    <option value="ASY">Asymptomatic</option>
+                  </select>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Clinical classification of chest discomfort.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group 2: Resting Vitals & Lipids -->
+            <div class="flex flex-col gap-gutter-md">
+              <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Resting Vitals &amp; Metabolic Labs</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="cvd-rbp" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Resting Blood Pressure (mmHg)</label>
+                  <input id="cvd-rbp" name="resting_bp" type="number" min="70" max="240" step="1" required placeholder="e.g., 134" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Systolic resting pressure (normal: &lt; 120 mmHg).</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="cvd-chol" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Cholesterol (mg/dL)</label>
+                  <input id="cvd-chol" name="cholesterol" type="number" min="80" max="600" step="1" required placeholder="e.g., 238" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Serum total cholesterol (desirable: &lt; 200 mg/dL).</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="cvd-fbs" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Fasting Blood Sugar</label>
+                  <select id="cvd-fbs" name="fasting_blood_sugar" required class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-light-secondary">
+                    <option value>Select status</option>
+                    <option value="0">≤ 120 mg/dL (Normal)</option>
+                    <option value="1">&gt; 120 mg/dL (Elevated)</option>
+                  </select>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Fasting plasma glucose threshold indicator.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group 3: ECG & Exercise Stress Metrics -->
+            <div class="flex flex-col gap-gutter-md">
+              <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">ECG &amp; Exercise Stress Metrics</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="cvd-ecg" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Resting ECG</label>
+                  <select id="cvd-ecg" name="resting_ecg" required class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-light-secondary">
+                    <option value>Select ECG finding</option>
+                    <option value="Normal">Normal</option>
+                    <option value="ST">ST-T Wave Abnormality</option>
+                    <option value="LVH">Left Ventricular Hypertrophy</option>
+                  </select>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Resting electrocardiogram interpretation.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="cvd-maxhr" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Maximum Heart Rate (bpm)</label>
+                  <input id="cvd-maxhr" name="max_heart_rate" type="number" min="60" max="220" step="1" required placeholder="e.g., 148" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Peak heart rate achieved during stress test.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="cvd-exang" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Exercise-Induced Angina</label>
+                  <select id="cvd-exang" name="exercise_angina" required class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-light-secondary">
+                    <option value>Select option</option>
+                    <option value="N">No</option>
+                    <option value="Y">Yes</option>
+                  </select>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Chest pain triggered during physical exertion.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="cvd-oldpeak" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">ST Depression (mm)</label>
+                  <input id="cvd-oldpeak" name="st_depression" type="number" min="-2.0" max="8.0" step="0.1" required placeholder="e.g., 1.4" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Exercise-induced ST segment depression (oldpeak).</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="cvd-slope" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">ST Slope</label>
+                  <select id="cvd-slope" name="st_slope" required class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-light-secondary">
+                    <option value>Select slope</option>
+                    <option value="Up">Upsloping</option>
+                    <option value="Flat">Flat</option>
+                    <option value="Down">Downsloping</option>
+                  </select>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Slope of the peak exercise ST segment.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-gutter-md border-t border-light-surface-container flex flex-wrap items-center justify-between gap-gutter-md">
+              <button type="reset" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Reset Cardiac Form</span>
+              </button>
+              <button type="submit" data-submit-btn class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-secondary text-light-on-secondary shadow-sm hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Run Cardiac Risk Prediction</span>
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <!-- Important Disclaimer Footer -->
+      <footer class="bg-light-surface-container-low border-t border-light-outline-variant px-gutter-lg py-gutter-md">
+        <div class="max-w-[1280px] mx-auto flex items-start sm:items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0 mt-0.5 sm:mt-0" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            This platform is an experimental AI research demonstration. It does not provide a medical diagnosis. Predictions must not replace professional medical advice.
+          </p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile Drawer Toggle
+      var sidebar = document.getElementById('app-sidebar');
+      var openBtn = document.getElementById('open-menu-btn');
+      var closeBtn = document.getElementById('close-menu-btn');
+      if (openBtn && sidebar) {
+        openBtn.addEventListener('click', function () {
+          sidebar.classList.remove('hidden');
+          sidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'z-40', 'w-64', 'flex', 'flex-col', 'shadow-lg');
+        });
+      }
+      if (closeBtn && sidebar) {
+        closeBtn.addEventListener('click', function () {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'z-40', 'w-64', 'flex', 'flex-col', 'shadow-lg');
+        });
+      }
+
+      // Tab Switching
+      var tabs = document.querySelectorAll('.disease-tab');
+      var panels = document.querySelectorAll('.disease-panel');
+      var endpointLabel = document.getElementById('active-endpoint-label');
+      var activeDisease = 'ckd';
+
+      var endpoints = {
+        ckd: 'POST /api/v1/predict/ckd',
+        diabetes: 'POST /api/v1/predict/diabetes',
+        cvd: 'POST /api/v1/predict/cvd'
+      };
+
+      var statusBanner = document.getElementById('status-banner');
+      var statusIcon = document.getElementById('status-icon');
+      var statusTitle = document.getElementById('status-title');
+      var statusMessage = document.getElementById('status-message');
+      var dismissBtn = document.getElementById('dismiss-status-btn');
+
+      function showBanner(type, title, message) {
+        if (!statusBanner) return;
+        statusBanner.className = 'rounded-lg border p-gutter-md flex items-start justify-between gap-gutter-md';
+        if (type === 'error') {
+          statusBanner.classList.add('bg-light-error-container', 'border-light-error', 'text-light-on-error-container');
+          statusIcon.textContent = 'error';
+        } else if (type === 'success') {
+          statusBanner.classList.add('bg-success-container', 'border-success', 'text-on-success-container');
+          statusIcon.textContent = 'check_circle';
+        } else {
+          statusBanner.classList.add('bg-soft-blue-container', 'border-soft-blue', 'text-on-soft-blue-container');
+          statusIcon.textContent = 'info';
+        }
+        statusTitle.textContent = title;
+        statusMessage.textContent = message;
+        statusBanner.hidden = false;
+      }
+
+      if (dismissBtn) {
+        dismissBtn.addEventListener('click', function () {
+          statusBanner.hidden = true;
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-disease');
+          activeDisease = target;
+          if (endpointLabel && endpoints[target]) {
+            endpointLabel.textContent = endpoints[target];
+          }
+          if (statusBanner) statusBanner.hidden = true;
+
+          tabs.forEach(function (t) {
+            var isSelected = t === tab;
+            t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              t.classList.add('bg-light-surface-container-lowest', 'text-light-primary', 'border', 'border-light-outline-variant', 'shadow-sm');
+              t.classList.remove('text-light-on-surface-variant');
+            } else {
+              t.classList.remove('bg-light-surface-container-lowest', 'text-light-primary', 'border', 'border-light-outline-variant', 'shadow-sm');
+              t.classList.add('text-light-on-surface-variant');
+            }
+          });
+
+          panels.forEach(function (panel) {
+            panel.hidden = panel.id !== 'panel-' + target;
+          });
+        });
+      });
+
+      var API_BASE = 'http://127.0.0.1:8001';
+      var sampleClass = 'positive';
+      var loadSampleBtn = document.getElementById('load-sample-btn');
+      if (loadSampleBtn) {
+        loadSampleBtn.addEventListener('click', function () {
+          fetch(API_BASE + '/samples/' + activeDisease)
+            .then(function (response) {
+              if (!response.ok) throw new Error('Could not load a real dataset sample');
+              return response.json();
+            })
+            .then(function (samples) {
+              var data = samples[sampleClass];
+              sampleClass = sampleClass === 'positive' ? 'negative' : 'positive';
+              var ids = activeDisease === 'ckd'
+                ? {
+                    age: 'ckd-age', blood_pressure: 'ckd-bp', specific_gravity: 'ckd-sg',
+                    albumin: 'ckd-al', sugar: 'ckd-su', blood_glucose: 'ckd-bgr',
+                    blood_urea: 'ckd-bu', serum_creatinine: 'ckd-sc', hemoglobin: 'ckd-hemo',
+                    packed_cell_volume: 'ckd-pcv', red_blood_cell_count: 'ckd-rbcc'
+                  }
+                : activeDisease === 'diabetes'
+                  ? {
+                      age: 'dm-age', pregnancies: 'dm-preg', glucose: 'dm-glucose',
+                      blood_pressure: 'dm-bp', skin_thickness: 'dm-skin',
+                      insulin: 'dm-insulin', bmi: 'dm-bmi',
+                      diabetes_pedigree_function: 'dm-dpf'
+                    }
+                  : {
+                      age: 'cvd-age', gender: 'cvd-gender', chest_pain_type: 'cvd-cp',
+                      resting_bp: 'cvd-rbp', cholesterol: 'cvd-chol',
+                      fasting_blood_sugar: 'cvd-fbs', resting_ecg: 'cvd-ecg',
+                      max_heart_rate: 'cvd-maxhr', exercise_angina: 'cvd-exang',
+                      st_depression: 'cvd-oldpeak', st_slope: 'cvd-slope'
+                    };
+              Object.keys(ids).forEach(function (key) {
+                var el = document.getElementById(ids[key]);
+                if (el && data[key] !== null && data[key] !== undefined) el.value = data[key];
+              });
+              showBanner('info', 'Real Dataset Sample Loaded', 'The form was populated from a labelled record from the ' + activeDisease.toUpperCase() + ' dataset.');
+            })
+            .catch(function (error) {
+              showBanner('error', 'Sample Load Failed', error.message);
+            });
+        });
+      }
+
+      // Form Validation & Simulated FastAPI Submission State
+      document.querySelectorAll('.disease-panel form').forEach(function (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!form.checkValidity()) {
+            var firstInvalid = form.querySelector(':invalid');
+            if (firstInvalid) firstInvalid.focus();
+            showBanner('error', 'Validation Error', 'Please complete all required clinical parameters within their valid reference ranges before submitting.');
+            return;
+          }
+
+          var submitBtn = form.querySelector('[data-submit-btn]');
+          var labelSpan = submitBtn ? submitBtn.querySelector('[data-design-text-token]') : null;
+          var originalText = labelSpan ? labelSpan.textContent : '';
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75', 'cursor-wait');
+            if (labelSpan) labelSpan.textContent = 'Running Prediction...';
+          }
+
+          var payload = {};
+          var values = new FormData(form);
+          values.forEach(function (value, key) {
+            var numericFields = ['age', 'blood_pressure', 'specific_gravity', 'albumin', 'sugar',
+              'blood_glucose', 'blood_urea', 'serum_creatinine', 'hemoglobin',
+              'packed_cell_volume', 'red_blood_cell_count', 'pregnancies', 'glucose',
+              'skin_thickness', 'insulin', 'bmi', 'diabetes_pedigree_function',
+              'resting_bp', 'cholesterol', 'fasting_blood_sugar', 'max_heart_rate',
+              'st_depression', 'egfr', 'urine_acr'];
+            if (value === '' && (key === 'egfr' || key === 'urine_acr')) {
+              return;
+            }
+            payload[key] = numericFields.indexOf(key) !== -1 ? Number(value) : value;
+          });
+
+          var route = activeDisease === 'cvd' ? 'cardiovascular' : activeDisease;
+          fetch(API_BASE + '/predict/' + route, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }).then(function (response) {
+            if (!response.ok) {
+              return response.json().then(function (body) {
+                throw new Error(body.detail ? JSON.stringify(body.detail) : 'Prediction request failed');
+              });
+            }
+            return response.json();
+          }).then(function (result) {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove('opacity-75', 'cursor-wait');
+              if (labelSpan) labelSpan.textContent = originalText;
+            }
+            sessionStorage.setItem('vitalis:lastPrediction', JSON.stringify(result));
+            showBanner('success', 'Prediction Complete', 'Risk category: ' + result.category + '. Opening the Prediction Results view.');
+            setTimeout(function () {
+              window.location.href = '../prediction_results/code.html';
+            }, 400);
+          }).catch(function (error) {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove('opacity-75', 'cursor-wait');
+              if (labelSpan) labelSpan.textContent = originalText;
+            }
+            showBanner('error', 'API Request Failed', error.message);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+    <script>
+      (function () {
+        var routes = {
+          '#dashboard': '../vitalis_dashboard/code.html',
+          '#disease-assessment': '../disease_assessment_forms/code.html',
+          '#assessment-history': '../assessment_history/code.html',
+          '#model-performance': '../model_performance/code.html',
+          '#about-project': '../about_project/code.html',
+          '#prediction-results': '../prediction_results/code.html'
+        };
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest('a[href^="#"]');
+          if (!link || !routes[link.getAttribute('href')]) return;
+          event.preventDefault();
+          window.location.href = routes[link.getAttribute('href')];
+        });
+        document.addEventListener('click', function (event) {
+          var button = event.target.closest('button');
+          if (button && (button.textContent || '').toLowerCase().includes('new assessment')) {
+            window.location.href = '../new_assessment/code.html';
+          }
+        });
+      })();
+    </script>
+
+</body></html>

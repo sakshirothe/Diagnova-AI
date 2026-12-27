@@ -1,0 +1,556 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI States &amp; Feedback — Diagnova AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-blue': '#0284C7',
+        'on-soft-blue': '#131313',
+        'soft-blue-container': '#E0F2FE',
+        'on-soft-blue-container': '#0C4A6E',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#001428',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F2942',
+        'light-on-primary-container': '#D1E4FF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B3FFF3',
+        'light-on-secondary-container': '#003732',
+        'light-tertiary': '#004B73',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCE5FF',
+        'light-on-tertiary-container': '#001D31',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#1B1C1E',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F4F8',
+        'light-surface-container': '#E9EEF4',
+        'light-surface-container-high': '#E1E7EF',
+        'light-surface-container-highest': '#D8DFE9',
+        'light-on-surface': '#1B1C1E',
+        'light-surface-variant': '#E0E2EA',
+        'light-on-surface-variant': '#43474D',
+        'light-outline': '#74777E',
+        'light-outline-variant': '#C3C6CE',
+        'light-inverse-surface': '#0F2942',
+        'light-inverse-on-surface': '#F2F0F3',
+        'light-inverse-primary': '#B0C9E8',
+        'light-shadow': '#0F2942',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar (Desktop) & Collapsible Drawer (Mobile/Tablet) -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:min-h-[1024px] bg-light-primary text-light-on-primary border-r border-light-primary-container justify-between p-gutter-lg gap-gutter-lg" aria-label="Primary Sidebar" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-secondary text-light-on-secondary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">monitor_heart</span>
+            </span>
+            <div>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary block">Diagnova AI</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container block">Clinical AI Platform</span>
+            </div>
+          </div>
+          <button id="close-menu-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary-container text-light-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav aria-label="Main Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#disease-assessment" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">clinical_notes</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Disease Assessment</span>
+          </a>
+          <a href="#assessment-history" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Assessment History</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">6</span>
+            </span>
+          </a>
+          <a href="#model-performance" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">query_stats</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Model Performance</span>
+          </a>
+          <a href="#about-project" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">About Project</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Backend Integration Readiness Card -->
+      <div class="rounded-md bg-light-primary-container p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">FastAPI Inference</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready</span>
+          </span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">
+          Connected to `/api/v1/predict` and `/api/v1/metrics` endpoints.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="open-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="min-w-0">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+              <span class="sm:hidden">UI States</span>
+              <span class="hidden sm:inline">UI States &amp; System Feedback</span>
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span data-component-id="badge-info" data-component-type="badge" data-component-variant="status" role="status" class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-soft-blue-container text-on-soft-blue-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Sample UI Preview</span>
+          </span>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="reset-states-btn" class="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm px-gutter-sm sm:px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-secondary text-light-on-secondary shadow-sm hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-opacity duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reset States</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main States Showcase -->
+      <main class="flex-1 w-full max-w-[1280px] mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Intro & State Filter Tabs -->
+        <section aria-labelledby="states-intro-heading" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs max-w-prose">
+              <h2 id="states-intro-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary text-balance">
+                Loading, Empty &amp; Error States
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Reference interface states for FastAPI model inference latency, empty assessment history, and clinical parameter validation errors.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded-lg border border-light-outline-variant" role="tablist" aria-label="Filter UI states">
+              <button type="button" role="tab" aria-selected="true" data-filter="all" class="state-filter-btn px-gutter-md py-gutter-xs min-h-[36px] rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant shadow-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md">All States</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-filter="loading" class="state-filter-btn px-gutter-md py-gutter-xs min-h-[36px] rounded text-light-on-surface-variant hover:text-light-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Loading</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-filter="empty" class="state-filter-btn px-gutter-md py-gutter-xs min-h-[36px] rounded text-light-on-surface-variant hover:text-light-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Empty History</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-filter="error" class="state-filter-btn px-gutter-md py-gutter-xs min-h-[36px] rounded text-light-on-surface-variant hover:text-light-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">API &amp; Validation</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1. Inference Loading & Skeleton State -->
+        <section data-state-group="loading" aria-labelledby="loading-state-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 id="loading-state-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+              1. Model Inference Loading &amp; Result Skeleton
+            </h3>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">POST /api/v1/predict/diabetes</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Active Inference Progress Card -->
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-soft-blue-container text-on-soft-blue-container shrink-0">
+                      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">hourglass_top</span>
+                    </span>
+                    <div>
+                      <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Running XGBoost Risk Pipeline</h4>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Computing calibrated probability and SHAP feature weights...</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-soft-blue-container text-on-soft-blue-container shrink-0">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">68%</span>
+                  </span>
+                </div>
+
+                <!-- Progress Track -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Inference progress">
+                    <div class="h-full w-2/3 rounded-full bg-light-secondary"></div>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Normalizing 8 metabolic features</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">38 ms elapsed</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-gutter-sm border-t border-light-surface-container flex items-center justify-between gap-gutter-sm">
+                <button type="button" disabled class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary opacity-50 cursor-not-allowed">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Predicting...</span>
+                </button>
+                <button type="button" id="cancel-sim-btn" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Cancel Request</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Prediction Result Skeleton Card -->
+            <article aria-label="Loading prediction summary placeholder" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="h-5 w-40 rounded bg-light-surface-container"></div>
+                  <div class="h-6 w-24 rounded-full bg-light-surface-container"></div>
+                </div>
+                <div class="flex items-baseline gap-gutter-md">
+                  <div class="h-10 w-24 rounded bg-light-surface-container-high"></div>
+                  <div class="h-4 w-36 rounded bg-light-surface-container"></div>
+                </div>
+                <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+                  <div class="h-3.5 w-full rounded bg-light-surface-container"></div>
+                  <div class="h-3.5 w-5/6 rounded bg-light-surface-container"></div>
+                  <div class="h-3.5 w-2/3 rounded bg-light-surface-container"></div>
+                </div>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-surface-container flex items-center justify-between gap-gutter-sm">
+                <div class="h-4 w-32 rounded bg-light-surface-container"></div>
+                <div class="h-9 w-28 rounded bg-light-surface-container-high"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 2. Empty Assessment History State -->
+        <section data-state-group="empty" aria-labelledby="empty-state-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 id="empty-state-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+              2. Empty Assessment History State
+            </h3>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Zero recorded sessions</span>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant">
+              <span class="material-symbols-outlined text-[28px]" aria-hidden="true">folder_open</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs max-w-prose">
+              <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">No Assessments Recorded Yet</h4>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Completed risk assessments for Chronic Kidney Disease, Type 2 Diabetes, and Cardiovascular Disease will appear here with timestamps, model confidence, and SHAP summaries.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-gutter-xs">
+              <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-secondary text-light-on-secondary shadow-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Start First Assessment</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Load Sample History</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. API Connection & Clinical Validation Error States -->
+        <section data-state-group="error" aria-labelledby="error-state-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 id="error-state-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+              3. API Connection &amp; Validation Error States
+            </h3>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">Recoverable error handling</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- FastAPI 503 / Timeout Error -->
+            <article role="alert" class="h-full bg-light-surface-container-lowest border border-light-error rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-error-container text-light-on-error-container shrink-0">
+                      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">cloud_off</span>
+                    </span>
+                    <div>
+                      <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">FastAPI Inference Unavailable</h4>
+                      <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-error">HTTP 503 • POST /api/v1/predict/ckd</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Timeout</span>
+                  </span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  The local inference service did not respond within 5,000 ms. Your entered clinical parameters have been preserved in this form so you can retry without re-typing.
+                </p>
+              </div>
+
+              <div class="pt-gutter-sm border-t border-light-surface-container flex flex-wrap items-center justify-between gap-gutter-sm">
+                <button type="button" id="retry-api-btn" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">replay</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Retry Inference</span>
+                </button>
+                <span id="retry-feedback" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Last attempt: 06:56:12</span>
+              </div>
+            </article>
+
+            <!-- Out-of-Range Clinical Parameter Warning -->
+            <article role="alert" class="h-full bg-light-surface-container-lowest border border-warning rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-warning-container text-on-warning-container shrink-0">
+                      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">warning</span>
+                    </span>
+                    <div>
+                      <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Out-of-Range Lab Parameter</h4>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2 fields require clinician verification</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Validation</span>
+                  </span>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-sm">
+                  <li class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-surface-container">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Serum Creatinine (CKD)</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-error tabular-nums">28.4 mg/dL (max 20.0)</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-surface-container">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Plasma Glucose (Diabetes)</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-error tabular-nums">Required field empty</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="pt-gutter-sm border-t border-light-surface-container flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Prediction blocked until bounds are valid.</span>
+                <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Review Inputs</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <!-- Important Disclaimer Footer -->
+      <footer class="bg-light-surface-container-low border-t border-light-outline-variant px-gutter-lg py-gutter-md">
+        <div class="max-w-[1280px] mx-auto flex items-start sm:items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0 mt-0.5 sm:mt-0" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            This platform is an experimental AI research demonstration. It does not provide a medical diagnosis. Predictions must not replace professional medical advice.
+          </p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile Drawer Toggle
+      var sidebar = document.getElementById('app-sidebar');
+      var openBtn = document.getElementById('open-menu-btn');
+      var closeBtn = document.getElementById('close-menu-btn');
+      if (openBtn && sidebar) {
+        openBtn.addEventListener('click', function () {
+          sidebar.classList.remove('hidden');
+          sidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'z-40', 'w-64', 'flex', 'flex-col', 'shadow-lg');
+        });
+      }
+      if (closeBtn && sidebar) {
+        closeBtn.addEventListener('click', function () {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'z-40', 'w-64', 'flex', 'flex-col', 'shadow-lg');
+        });
+      }
+
+      // State Filter Tabs
+      var filterButtons = document.querySelectorAll('.state-filter-btn');
+      var stateGroups = document.querySelectorAll('[data-state-group]');
+
+      function setFilter(filter) {
+        filterButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-filter') === filter;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          if (active) {
+            btn.classList.add('bg-light-surface-container-lowest', 'text-light-primary', 'border', 'border-light-outline-variant', 'shadow-sm');
+            btn.classList.remove('text-light-on-surface-variant');
+          } else {
+            btn.classList.remove('bg-light-surface-container-lowest', 'text-light-primary', 'border', 'border-light-outline-variant', 'shadow-sm');
+            btn.classList.add('text-light-on-surface-variant');
+          }
+        });
+
+        stateGroups.forEach(function (group) {
+          if (filter === 'all' || group.getAttribute('data-state-group') === filter) {
+            group.hidden = false;
+          } else {
+            group.hidden = true;
+          }
+        });
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setFilter(btn.getAttribute('data-filter'));
+        });
+      });
+
+      var resetBtn = document.getElementById('reset-states-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          setFilter('all');
+        });
+      }
+
+      var retryBtn = document.getElementById('retry-api-btn');
+      var retryFeedback = document.getElementById('retry-feedback');
+      if (retryBtn && retryFeedback) {
+        retryBtn.addEventListener('click', function () {
+          retryFeedback.textContent = 'Retrying FastAPI health check...';
+          setTimeout(function () {
+            retryFeedback.textContent = 'Retry complete: awaiting backend server.';
+          }, 500);
+        });
+      }
+    })();
+  </script>
+
+
+    <script>
+      (function () {
+        var routes = {
+          '#dashboard': '../vitalis_dashboard/code.html',
+          '#disease-assessment': '../disease_assessment_forms/code.html',
+          '#assessment-history': '../assessment_history/code.html',
+          '#model-performance': '../model_performance/code.html',
+          '#about-project': '../about_project/code.html',
+          '#prediction-results': '../prediction_results/code.html'
+        };
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest('a[href^="#"]');
+          if (!link || !routes[link.getAttribute('href')]) return;
+          event.preventDefault();
+          window.location.href = routes[link.getAttribute('href')];
+        });
+      })();
+    </script>
+
+</body></html>

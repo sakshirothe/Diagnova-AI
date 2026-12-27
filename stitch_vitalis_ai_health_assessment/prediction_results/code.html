@@ -1,0 +1,758 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediction Results — Diagnova AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-blue': '#0284C7',
+        'on-soft-blue': '#131313',
+        'soft-blue-container': '#E0F2FE',
+        'on-soft-blue-container': '#0C4A6E',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#001428',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F2942',
+        'light-on-primary-container': '#D1E4FF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B3FFF3',
+        'light-on-secondary-container': '#003732',
+        'light-tertiary': '#004B73',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCE5FF',
+        'light-on-tertiary-container': '#001D31',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#1B1C1E',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F4F8',
+        'light-surface-container': '#E9EEF4',
+        'light-surface-container-high': '#E1E7EF',
+        'light-surface-container-highest': '#D8DFE9',
+        'light-on-surface': '#1B1C1E',
+        'light-surface-variant': '#E0E2EA',
+        'light-on-surface-variant': '#43474D',
+        'light-outline': '#74777E',
+        'light-outline-variant': '#C3C6CE',
+        'light-inverse-surface': '#0F2942',
+        'light-inverse-on-surface': '#F2F0F3',
+        'light-inverse-primary': '#B0C9E8',
+        'light-shadow': '#0F2942',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar (Desktop) & Collapsible Drawer (Mobile/Tablet) -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:min-h-[1024px] bg-light-primary text-light-on-primary border-r border-light-primary-container justify-between p-gutter-lg gap-gutter-lg" aria-label="Primary Sidebar" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-secondary text-light-on-secondary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">monitor_heart</span>
+            </span>
+            <div>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary block">Diagnova AI</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container block">Clinical AI Platform</span>
+            </div>
+          </div>
+          <button id="close-menu-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary-container text-light-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav aria-label="Main Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#disease-assessment" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">clinical_notes</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Disease Assessment</span>
+          </a>
+          <a href="#assessment-history" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Assessment History</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4</span>
+            </span>
+          </a>
+          <a href="#model-performance" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">query_stats</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Model Performance</span>
+          </a>
+          <a href="#about-project" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">About Project</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Backend Integration Readiness Card -->
+      <div class="rounded-md bg-light-primary-container p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">FastAPI Inference</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready</span>
+          </span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">
+          Connected to `/api/v1/predict` and `/api/v1/metrics` endpoints.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Contextual Top Header Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="open-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <a href="#disease-assessment" aria-label="Back to Disease Assessment Forms" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="min-w-0">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+              <span class="sm:hidden">Results</span>
+              <span class="hidden sm:inline">Prediction Results</span>
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span data-component-id="badge-info" data-component-type="badge" data-component-variant="status" role="status" class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-soft-blue-container text-on-soft-blue-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Sample UI Preview</span>
+          </span>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm px-gutter-sm sm:px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">New Assessment</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Prediction Results Workspace -->
+      <main class="flex-1 w-full max-w-[1280px] mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Sample Case Preview Switcher -->
+        <section aria-labelledby="result-case-heading" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h2 id="result-case-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary">
+                <span id="case-disease-title">Chronic Kidney Disease (CKD)</span>
+              </h2>
+              <span data-design-text-token="mono-sm" id="case-id-badge" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface-variant tabular-nums">
+                Case DGN-0840
+              </span>
+              <span id="predicted-class-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface">
+                Predicted Negative
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">
+              Previewing calibrated model output &amp; SHAP explanation (Sample UI Preview data).
+            </p>
+          </div>
+
+          <div role="group" aria-label="Switch sample prediction preview" class="inline-flex flex-wrap gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded-md border border-light-outline-variant shrink-0">
+            <button type="button" data-case="ckd" class="case-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-sm shadow-sm">CKD (Moderate)</button>
+            <button type="button" data-case="cvd" class="case-btn px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm hover:text-light-primary">CVD (High)</button>
+            <button type="button" data-case="diabetes" class="case-btn px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm hover:text-light-primary">Diabetes (Low)</button>
+          </div>
+        </section>
+
+        <!-- Top Grid: Risk Gauge Summary + Clinical Interpretation & Recommendation -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Risk Probability Gauge Card (5 cols) -->
+          <section aria-labelledby="risk-score-heading" class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 id="risk-score-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+                Predicted Risk Score
+              </h3>
+              <span id="risk-category-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container">
+                <span id="risk-badge-dot" class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                <span id="risk-badge-text" data-design-text-token="label-sm" class="font-label text-label-sm">Moderate Risk</span>
+              </span>
+            </div>
+
+            <!-- Semicircular SVG Gauge -->
+            <div class="flex flex-col items-center justify-center py-gutter-sm">
+              <div class="relative w-56 h-32 flex items-end justify-center">
+                <svg viewBox="0 0 200 110" class="w-full h-full overflow-visible" role="img" aria-label="Risk probability gauge">
+                  <!-- Background Track -->
+                  <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#E1E7EF" stroke-width="16" stroke-linecap="round"></path>
+                  <!-- Active Value Arc (total arc length = pi * 80 = 251.3) -->
+                  <path id="gauge-arc" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#B45309" stroke-width="16" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="133.7"></path>
+                </svg>
+                <div class="absolute bottom-1 flex flex-col items-center">
+                  <span id="risk-probability-text" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-primary tabular-nums">46.8%</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Estimated Probability</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Linear Threshold Bar -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden flex">
+                <div class="w-1/4 h-full bg-success" title="Low Risk: 0–25%"></div>
+                <div class="w-[35%] h-full bg-warning" title="Moderate Risk: 25–60%"></div>
+                <div class="w-[40%] h-full bg-light-error" title="High Risk: 60–100%"></div>
+              </div>
+              <div class="flex items-center justify-between text-light-on-surface-variant font-mono text-mono-sm tabular-nums">
+                <span>0% (Low)</span>
+                <span>25%</span>
+                <span>60%</span>
+                <span>100% (High)</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Explanation & Clinical Consultation Recommendation (7 cols) -->
+          <section aria-labelledby="explanation-heading" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 id="explanation-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+                  Result Explanation &amp; Clinical Context
+                </h3>
+                <span id="model-version-tag" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">
+                  XGBoost v2.4
+                </span>
+              </div>
+
+              <p id="result-explanation-text" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty max-w-prose">
+                The model estimates a moderate 46.8% risk probability for Chronic Kidney Disease. Elevated serum creatinine (1.8 mg/dL) and trace-to-moderate urine albumin (+2) contributed most strongly to raising the score, while hemoglobin (11.4 g/dL) sits slightly below the typical reference floor.
+              </p>
+
+              <!-- Top 3 Influencing Summary Chips -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Primary Influencing Parameters</span>
+                <div id="top-drivers-list" class="flex flex-wrap gap-gutter-sm">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-warning-container text-on-warning-container font-label text-label-sm">
+                    Serum Creatinine: 1.8 mg/dL (+0.18)
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-warning-container text-on-warning-container font-label text-label-sm">
+                    Albumin: Grade 2 (+0.14)
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-soft-blue-container text-on-soft-blue-container font-label text-label-sm">
+                    Specific Gravity: 1.010 (+0.07)
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Healthcare Professional Consultation Callout -->
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-start gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medical_services</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary text-balance">
+                  Recommended Next Step
+                </h4>
+                <p id="consultation-advice-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  This AI estimate is not a confirmed medical diagnosis. Because several renal markers fall outside standard reference ranges, please share these laboratory values with a qualified physician or nephrologist for formal clinical evaluation.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Bottom Grid: SHAP Feature Importance Visualization + Key Parameter Breakdown -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+          <!-- SHAP Feature Importance Visualization (6 cols) -->
+          <section aria-labelledby="shap-heading" class="xl:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 id="shap-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+                  SHAP Feature Importance
+                </h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-soft-blue-container text-on-soft-blue-container">
+                  Local Attribution
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Shows how each clinical parameter shifted the prediction away from the baseline cohort average (positive values increase estimated risk; negative values reduce it).
+              </p>
+            </div>
+
+            <!-- SHAP Horizontal Bar List -->
+            <div id="shap-bars-container" class="flex flex-col gap-gutter-md">
+              <!-- Populated by inline script (with initial CKD values rendered statically for immediate paint) -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Serum Creatinine (1.8 mg/dL)</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">+0.18</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-warning" style="width: 78%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Albumin (Grade 2)</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">+0.14</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-warning" style="width: 62%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Hemoglobin (11.4 g/dL)</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">+0.09</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-warning" style="width: 40%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Specific Gravity (1.010)</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary tabular-nums">+0.07</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-soft-blue" style="width: 31%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Blood Pressure (84 mmHg)</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">-0.04</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-light-secondary" style="width: 18%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-light-surface-container flex flex-wrap items-center gap-gutter-md text-body-sm font-body text-light-on-surface-variant">
+              <span class="inline-flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-warning" aria-hidden="true"></span>
+                Increases Risk
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                Protective / Reduces Risk
+              </span>
+            </div>
+          </section>
+
+          <!-- Important Health Parameters Table (6 cols) -->
+          <section aria-labelledby="params-heading" class="xl:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 id="params-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+                Key Parameter Comparison
+              </h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+                Input vs. Reference
+              </span>
+            </div>
+
+            <div class="w-full overflow-x-auto border border-light-outline-variant rounded-md">
+              <!-- COMPONENT: table-standard -->
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Parameter</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Observed</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Reference</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Status</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="params-table-body" class="divide-y divide-light-surface-container">
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Serum Creatinine</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">1.8 mg/dL</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">0.6–1.3 mg/dL</span></td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Elevated</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Albumin (Urine)</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">Grade 2</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Grade 0</span></td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Elevated</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Hemoglobin</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">11.4 g/dL</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">12.0–17.5 g/dL</span></td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Borderline</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Blood Urea</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">52 mg/dL</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">15–45 mg/dL</span></td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Elevated</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Blood Pressure</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">84 mmHg</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">60–90 mmHg</span></td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Normal</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Important Disclaimer Footer -->
+      <footer class="bg-light-surface-container-low border-t border-light-outline-variant px-gutter-lg py-gutter-md">
+        <div class="max-w-[1280px] mx-auto flex items-start sm:items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0 mt-0.5 sm:mt-0" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            This platform is an experimental AI research demonstration. It does not provide a medical diagnosis. Predictions must not replace professional medical advice.
+          </p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile Drawer Toggle
+      var sidebar = document.getElementById('app-sidebar');
+      var openBtn = document.getElementById('open-menu-btn');
+      var closeBtn = document.getElementById('close-menu-btn');
+      if (openBtn && sidebar) {
+        openBtn.addEventListener('click', function () {
+          sidebar.classList.remove('hidden');
+          sidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'z-40', 'w-64', 'flex', 'flex-col', 'shadow-lg');
+        });
+      }
+      if (closeBtn && sidebar) {
+        closeBtn.addEventListener('click', function () {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'z-40', 'w-64', 'flex', 'flex-col', 'shadow-lg');
+        });
+      }
+
+      // Sample Case Switcher
+      var cases = {
+        ckd: {
+          title: 'Chronic Kidney Disease (CKD)',
+          caseId: 'Case DGN-0840',
+          prob: '46.8%',
+          pct: 0.468,
+          category: 'Moderate Risk',
+          badgeBg: 'bg-warning-container',
+          badgeText: 'text-on-warning-container',
+          dotBg: 'bg-warning',
+          stroke: '#B45309',
+          model: 'XGBoost v2.4',
+          explanation: 'The model estimates a moderate 46.8% risk probability for Chronic Kidney Disease. Elevated serum creatinine (1.8 mg/dL) and trace-to-moderate urine albumin (+2) contributed most strongly to raising the score, while hemoglobin (11.4 g/dL) sits slightly below the typical reference floor.',
+          advice: 'This AI estimate is not a confirmed medical diagnosis. Because several renal markers fall outside standard reference ranges, please share these laboratory values with a qualified physician or nephrologist for formal clinical evaluation.'
+        },
+        cvd: {
+          title: 'Cardiovascular Disease (CVD)',
+          caseId: 'Case DGN-0842',
+          prob: '74.2%',
+          pct: 0.742,
+          category: 'High Risk',
+          badgeBg: 'bg-light-error-container',
+          badgeText: 'text-light-on-error-container',
+          dotBg: 'bg-light-error',
+          stroke: '#BA1A1A',
+          model: 'RandomForest v2.1',
+          explanation: 'The model estimates a high 74.2% risk probability for Cardiovascular Disease. Exercise-induced ST depression (2.4 mm), asymptomatic chest pain classification, and flat ST slope were the primary drivers elevating the risk score.',
+          advice: 'This AI estimate is not a confirmed medical diagnosis. Given the high predicted risk score and ECG stress markers, we strongly recommend consulting a licensed cardiologist or primary care physician promptly.'
+        },
+        diabetes: {
+          title: 'Type 2 Diabetes',
+          caseId: 'Case DGN-0841',
+          prob: '18.4%',
+          pct: 0.184,
+          category: 'Low Risk',
+          badgeBg: 'bg-success-container',
+          badgeText: 'text-on-success-container',
+          dotBg: 'bg-success',
+          stroke: '#047857',
+          model: 'LightGBM v2.3',
+          explanation: 'The model estimates a low 18.4% risk probability for Type 2 Diabetes. Fasting-range plasma glucose (104 mg/dL) and normal diastolic blood pressure (76 mmHg) kept the overall risk well below the moderate threshold.',
+          advice: 'This AI estimate is not a confirmed medical diagnosis. Continue routine preventive checkups and discuss any lifestyle or metabolic questions with your healthcare provider.'
+        }
+      };
+
+      var caseBtns = document.querySelectorAll('.case-btn');
+      caseBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-case');
+          var c = cases[key];
+          if (!c) return;
+
+          caseBtns.forEach(function (b) {
+            if (b === btn) {
+              b.classList.add('bg-light-surface-container-lowest', 'text-light-primary', 'border', 'border-light-outline-variant', 'shadow-sm');
+              b.classList.remove('text-light-on-surface-variant');
+            } else {
+              b.classList.remove('bg-light-surface-container-lowest', 'text-light-primary', 'border', 'border-light-outline-variant', 'shadow-sm');
+              b.classList.add('text-light-on-surface-variant');
+            }
+          });
+
+          document.getElementById('case-disease-title').textContent = c.title;
+          document.getElementById('case-id-badge').textContent = c.caseId;
+          document.getElementById('risk-probability-text').textContent = c.prob;
+          document.getElementById('risk-badge-text').textContent = c.category;
+          document.getElementById('model-version-tag').textContent = c.model;
+          document.getElementById('result-explanation-text').textContent = c.explanation;
+          document.getElementById('consultation-advice-text').textContent =
+            c.advice + (c.limitations ? ' ' + c.limitations : '') +
+            (c.clinicalContext ? ' ' + c.clinicalContext : '');
+          var predictedBadge = document.getElementById('predicted-class-badge');
+          predictedBadge.textContent = 'Predicted ' + (c.predictedClass || 'Negative');
+          predictedBadge.className = 'font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full ' +
+            (c.predictedClass === 'Positive'
+              ? 'bg-light-error-container text-light-on-error-container'
+              : 'bg-success-container text-on-success-container');
+
+          var bars = document.getElementById('shap-bars-container');
+          if (bars && c.contributions && c.contributions.length) {
+            var maxContribution = Math.max.apply(null, c.contributions.map(function (item) {
+              return Math.abs(Number(item.contribution));
+            })) || 1;
+            bars.innerHTML = c.contributions.slice(0, 8).map(function (item) {
+              var value = Number(item.contribution);
+              var width = Math.max(4, Math.round(Math.abs(value) / maxContribution * 100));
+              var color = value >= 0 ? 'bg-warning' : 'bg-light-secondary';
+              var textColor = value >= 0 ? 'text-warning' : 'text-light-secondary';
+              return '<div class="flex flex-col gap-gutter-xs">' +
+                '<div class="flex items-center justify-between gap-gutter-sm">' +
+                '<span class="font-label text-label-md text-light-on-surface">' + item.feature + ' (' + item.value + ')</span>' +
+                '<span class="font-mono text-mono-sm ' + textColor + ' tabular-nums">' +
+                (value >= 0 ? '+' : '') + value.toFixed(3) + '</span></div>' +
+                '<div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">' +
+                '<div class="h-full rounded-full ' + color + '" style="width:' + width + '%"></div></div></div>';
+            }).join('');
+          }
+
+          var paramsBody = document.getElementById('params-table-body');
+          if (paramsBody && c.parameters) {
+            paramsBody.innerHTML = Object.keys(c.parameters).map(function (key) {
+              return '<tr><td class="px-gutter-md py-gutter-sm"><span class="font-body text-body-md text-light-on-surface">' +
+                key.replace(/_/g, ' ') +
+                '</span></td><td class="px-gutter-md py-gutter-sm"><span class="font-mono text-mono-sm text-light-on-surface tabular-nums">' +
+                c.parameters[key] + '</span></td></tr>';
+            }).join('');
+          }
+
+          var badge = document.getElementById('risk-category-badge');
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ' + c.badgeBg + ' ' + c.badgeText;
+          document.getElementById('risk-badge-dot').className = 'w-1.5 h-1.5 rounded-full ' + c.dotBg;
+
+          var arc = document.getElementById('gauge-arc');
+          var totalLen = 251.3;
+          arc.setAttribute('stroke', c.stroke);
+          arc.setAttribute('stroke-dashoffset', (totalLen * (1 - c.pct)).toFixed(1));
+
+          var topDrivers = document.getElementById('top-drivers-list');
+          if (topDrivers && c.contributions && c.contributions.length) {
+            topDrivers.innerHTML = c.contributions.slice(0, 3).map(function (item) {
+              var value = Number(item.contribution);
+              var chipClass = value >= 0
+                ? 'bg-warning-container text-on-warning-container'
+                : 'bg-soft-blue-container text-on-soft-blue-container';
+              return '<span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded ' +
+                chipClass + ' font-label text-label-sm">' +
+                item.feature + ': ' + item.value + ' (' + (value >= 0 ? '+' : '') +
+                value.toFixed(3) + ')</span>';
+            }).join('');
+          }
+        });
+      });
+
+      var storedPrediction = sessionStorage.getItem('vitalis:lastPrediction');
+      if (storedPrediction) {
+        try {
+          var live = JSON.parse(storedPrediction);
+          var liveKey = live.condition === 'Chronic Kidney Disease' ? 'ckd'
+            : live.condition === 'Cardiovascular Disease' ? 'cvd' : 'diabetes';
+          var probability = Number(live.probability);
+          var category = String(live.category || 'Model estimate');
+          var isHigh = category.indexOf('High') !== -1;
+          var isModerate = category.indexOf('Moderate') !== -1;
+          cases[liveKey] = {
+            title: live.condition,
+            caseId: live.case_id,
+            prob: (probability * 100).toFixed(1) + '%',
+            pct: probability,
+            category: category,
+            badgeBg: isHigh ? 'bg-light-error-container'
+              : isModerate ? 'bg-warning-container' : 'bg-success-container',
+            badgeText: isHigh ? 'text-light-on-error-container'
+              : isModerate ? 'text-on-warning-container' : 'text-on-success-container',
+            dotBg: isHigh ? 'bg-light-error'
+              : isModerate ? 'bg-warning' : 'bg-success',
+            stroke: isHigh ? '#BA1A1A'
+              : isModerate ? '#B45309' : '#047857',
+            model: live.model,
+            explanation: live.explanation,
+            advice: live.disclaimer,
+            predictedClass: live.predicted_class,
+            contributions: live.contributions || [],
+            parameters: live.important_parameters || {},
+            clinicalContext: live.clinical_context || '',
+            limitations: live.limitations || ''
+          };
+          var liveButton = document.querySelector('[data-case="' + liveKey + '"]');
+          if (liveButton) liveButton.click();
+        } catch (error) {
+          console.warn('Could not load the latest prediction.', error);
+        }
+      }
+    })();
+  </script>
+
+
+    <script>
+      (function () {
+        var routes = {
+          '#dashboard': '../vitalis_dashboard/code.html',
+          '#disease-assessment': '../disease_assessment_forms/code.html',
+          '#assessment-history': '../assessment_history/code.html',
+          '#model-performance': '../model_performance/code.html',
+          '#about-project': '../about_project/code.html',
+          '#prediction-results': '../prediction_results/code.html'
+        };
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest('a[href^="#"]');
+          if (!link || !routes[link.getAttribute('href')]) return;
+          event.preventDefault();
+          window.location.href = routes[link.getAttribute('href')];
+        });
+        document.addEventListener('click', function (event) {
+          var button = event.target.closest('button');
+          if (button && (button.textContent || '').toLowerCase().includes('new assessment')) {
+            window.location.href = '../new_assessment/code.html';
+          }
+        });
+      })();
+    </script>
+
+</body></html>
